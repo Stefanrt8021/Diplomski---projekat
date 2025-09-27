@@ -17,7 +17,7 @@ if(isset($_POST['loginBtn'])){
         if (password_verify($password, $user->password)) {  // Ako je lozinka tačna
             if ($user->is_verified == 1) {  // Ako je profil verifikovan
                 $_SESSION['user'] = $user;
-                echo json_encode(["status" => "success", "user" => $_SESSION['user']]);
+                echo json_encode(["status" => "success", "user" => $_SESSION['user'], "userID" => $user->id] );
             } else {  // Ako profil nije verifikovan
                 echo json_encode(["status" => "not_activated"]);
             }

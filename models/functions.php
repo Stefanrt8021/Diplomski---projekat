@@ -42,12 +42,15 @@ function GetProducts($id){
     if ($id == "all") {
         // Ako je više ID-eva (npr. "1,2")
         $query = "SELECT * FROM proizvod p 
-                  INNER JOIN slika s ON p.id = s.proizvod_id";
+                  INNER JOIN slika s ON p.id = s.proizvod_id
+                  INNER JOIN cena c ON p.id = c.proizvod_id
+                  WHERE NOW() BETWEEN c.date_from and c.date_to";
     } else {
         // Ako je samo jedan ID
         $query = "SELECT * FROM proizvod p 
-                  INNER JOIN slika s ON p.id = s.proizvod_id 
-                  WHERE p.kategorija_id = $id";
+                  INNER JOIN slika s ON p.id = s.proizvod_id
+                  INNER JOIN cena c ON p.id = c.proizvod_id 
+                  WHERE p.kategorija_id = $id and NOW() BETWEEN c.date_from and c.date_to";
     }
     //$query= "SELECT * FROM proizvod p inner join slika s on p.id=s.proizvod_id where p.kategorija_id=$id";
     $result= $conn->query($query)->fetchAll();

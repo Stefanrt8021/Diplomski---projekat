@@ -187,7 +187,12 @@ if(window.location.href.includes("/indexAdmin.php?page=table")) {
                             let upis = "<form enctype=\"multipart/form-data\">";
                             upis+= `${split[0]}<select  name="${i}" class="insertInput stilZaAdmin">`;
                             for (let j of JSON.parse(response)) {
-                                upis += `<option value="${j.id}">${j.naziv}</option>`;
+                                if(i == "proizvod_id"){
+                                    upis += `<option value="${j.id}">${j.id} - ${j.naziv}</option>`;
+                                }else{
+                                    upis += `<option value="${j.id}">${j.naziv}</option>`;
+
+                                }
                             }
                             upis+= `</select>`;
                             div.innerHTML += upis;
@@ -250,8 +255,12 @@ if(window.location.href.includes("/indexAdmin.php?page=table")) {
 
                             upis += `${split[0]}<select name="${i}"  class="updateInput stilZaAdmin">`;
                             for (let j of JSON.parse(response)) {
+                                if(i == "proizvod_id"){
+                                    upis += `<option ${j.id == data[i] ? "selected" : ""} value="${j.id}">${j.naziv} (${j.id})</option>`;
+                                }else{
+                                    upis += `<option ${j.id == data[i] ? "selected" : ""}  value="${j.id}">${j.naziv != undefined ? j.naziv : j.id}</option>`;
 
-                                upis += `<option ${j.id == data[i] ? "selected" : ""}  value="${j.id}">${j.naziv != undefined ? j.naziv : j.id}</option>`;
+                                }
                             }
                             upis += `</select>`;
                             div.innerHTML += upis;
@@ -298,6 +307,24 @@ if(window.location.href.includes("/indexAdmin.php?page=table")) {
         }
     });
 }
+
+$(document).ready(function () {
+    $("#statusFilter").on("change", function () {
+        var filter = $(this).val();
+        var table = new URL(window.location.href).searchParams.get('tabela');
+
+        $.ajax({
+            url: "logicAdmin/filterCene.php",
+            type: "POST",
+            data: { filter: filter, table: table },
+            success: function (response) {
+                $("tbody").html(response);
+            }
+        });
+    });
+});
+
+
 $(document).on("click", "#insertButtonColumn", function() {
     let inputs = document.getElementsByClassName("insertInput");
     let table = $(this).data("name");
@@ -324,11 +351,13 @@ $(document).on("click", "#insertButtonColumn", function() {
         var y=NewData["cena"];
         var z=NewData["date_from"];
         var w=NewData["date_to"];
+        var s = NewData["popust_id"];
         NewData={};
         NewData["cena"]=y;
         NewData["date_from"]=z;
         NewData["date_to"]=w;
         NewData["proizvod_id"]=x;
+        NewData["popust_id"] = s;
 
     }
     if(table == "proizvodvelicina"){
@@ -374,6 +403,7 @@ $(document).on("click", "#insertButtonColumn", function() {
 
     NewData = JSON.stringify(NewData);
     console.log(NewData)
+
     $.ajax({
         url: "logicAdmin/adminInsertTable.php",
         type: "POST",
@@ -384,7 +414,8 @@ $(document).on("click", "#insertButtonColumn", function() {
         },
         success: function (response) {
             console.log(response);
-           setTimeout(function(){location.reload('true')},100);
+            alert(response);
+            setTimeout(function(){location.reload('true')},100);
         }
     });
 });

@@ -22,7 +22,7 @@
                 <?php
                 if(!isset($_GET['popust'])):
                 ?>
-				<h3>Categories</h3>
+				<h3>Kategorije</h3>
 					<div class="w3ls_dresses_grid_left_grid_sub">
 						<div class="ecommerce_dres-type">
 							<ul>
@@ -45,7 +45,7 @@
 			</div>
 			<div class="w3ls_dresses_grid_left_grid">
             <?php if(!isset($_GET['popust'])):?>
-				<h3>Color</h3>
+				<h3>Boja</h3>
 				<div class="w3ls_dresses_grid_left_grid_sub">
 					<div class="ecommerce_color">
 						<ul>
@@ -122,7 +122,7 @@
 								<input type="hidden" name="add" value="1" />
 								<input type="hidden" name="w3ls1_item" value="Casual shirt" />
 								<input type="hidden" name="amount" value="50.00" />
-                                <button type="submit" class="w3ls-cart pw3ls-cart korpa" data-proizvodid="<?=$product->p.$id?>"><i class="fa fa-cart-plus" aria-hidden="true"></i> Add to cart</button>
+                                <button type="submit" class="w3ls-cart pw3ls-cart korpa" data-id="<?=$product->p.$id?>"><i class="fa fa-cart-plus" aria-hidden="true"></i> Dodaj u korpu</button>
                             </form>
 						</div>
 					</div></a>

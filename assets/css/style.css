@@ -16,6 +16,7 @@ body {
 	background: #FFF;
 	font-family: 'open Sans', sans-serif;
 }
+
 body a {
 	transition: 0.5s all;
 	-webkit-transition: 0.5s all;
@@ -2464,6 +2465,7 @@ p.w3-agile{
 		width: 64%;
 		float: none;
 	}
+	
 }
 @media screen and (max-width: 667px){
 	.banner-bootom-w3-agileits h4 span {
@@ -3570,6 +3572,10 @@ button#korpaAdd:hover {
 } */
 .footer{
 	padding: 1rem;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	text-align: center;
 }
 #checkoutModal > div {
 	display: flex;

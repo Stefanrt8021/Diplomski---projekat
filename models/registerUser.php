@@ -22,8 +22,6 @@ if(isset($_POST['registerbtn']) ){
     $stmt->bindParam(":picture", $picture);
     $stmt->bindParam(":ver_token", $token);
     $stmt->bindParam(":verified", $is_verified);
-
-
     try{
         $stmt->execute();
         http_response_code(201);
@@ -33,14 +31,12 @@ if(isset($_POST['registerbtn']) ){
             echo "Verifikacioni mejl je poslat!";
         } else {
             echo "Greška prilikom slanja verifikacionog mejla!";
-        }
-        
+        }    
     }
     catch(PDOException $ex){
         http_response_code(500);
         echo "Error: " . $ex->getMessage();
     }
-
 }
 else{
     header("Location: ../index.php");

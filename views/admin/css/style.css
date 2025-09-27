@@ -82,6 +82,28 @@
     background: var(--dark);
     transition: 0.5s;
 }
+#statusFilter {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #000000;
+    background-color: #6C7293;
+    color: rgb(37, 36, 36);
+    font-size: 14px;
+    width: auto; /* da ne bude preširoko */
+    min-width: 180px; /* kontrolisano minimalno */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+#statusFilter:hover {
+    border-color: #999;
+}
+
+label[for="statusFilter"] {
+    font-weight: 600;
+    margin-right: 8px;
+    font-size: 14px;
+}
 
 @media (min-width: 992px) {
     .sidebar {

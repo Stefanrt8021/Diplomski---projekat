@@ -14,7 +14,8 @@ if (isset($_POST['getProductsFilter'])) {
               INNER JOIN boja b ON p.boja_id = b.id 
               INNER JOIN cena c ON p.id = c.proizvod_id
               INNER JOIN slika s ON p.id = s.proizvod_id
-              inner join popust po on p.popust_id = po.id";
+              inner join popust po on c.popust_id = po.id
+                    WHERE NOW() BETWEEN c.date_from and c.date_to and c.obrada = 0";
     
     if($discount){
         $query.= " AND po.naziv = :popust";
@@ -23,13 +24,13 @@ if (isset($_POST['getProductsFilter'])) {
     if (isset($_POST['size'])) {
         $query .= " INNER JOIN proizvodvelicina pv ON p.id = pv.proizvod_id ";
         if($_POST['cat'] != "all"){
-            $query .= " WHERE p.kategorija_id = :kategorija";
+            $query .= " and p.kategorija_id = :kategorija";
         }
         $niz = implode("','", $_POST['size']);
         $query .= " AND pv.velicina_id IN ('$niz')";
     } else {
         if($_POST['cat'] != "all"){
-            $query .= " WHERE p.kategorija_id = :kategorija";
+            $query .= " and p.kategorija_id = :kategorija";
         }
     }
 

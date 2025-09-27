@@ -6,14 +6,15 @@ $sql="SELECT p.id as id, p.naziv, s.naziv_src, c.cena, po.naziv as popust FROM p
               INNER JOIN boja b ON p.boja_id = b.id 
               INNER JOIN cena c ON p.id = c.proizvod_id
               INNER JOIN slika s ON p.id = s.proizvod_id 
-              INNER JOIN popust po ON p.popust_id = po.id                          
-                                          where p.id=$id";
+              INNER JOIN popust po ON c.popust_id = po.id                          
+                    where p.id=$id and NOW() BETWEEN c.date_from and c.date_to";
 
 $row=$conn->query($sql)->fetch();
 $cena=$row->cena;
 $popust=$row->popust;
 $popustCena=$cena-($cena*$popust/100);
 $slika=$row->naziv_src;
+$idProizvoda = $row->id;
 $niz=explode("_",$slika);
 ?>
 <div class="products">
@@ -68,8 +69,22 @@ $niz=explode("_",$slika);
                         <input type="hidden" name="w3ls1_item" value="Handbag" />
                         <input type="hidden" name="amount" value="540.00" />
                         <label for="quantitysingle">Količina:</label>
-                        <input type="number" name="quantitysingle" id="quantitySingle" value="1" min="1" style="width: 50px; padding: 4px; margin-left: 5px;"><br><br>
-                        <button type="button" id="korpaAdd" data-id="<?php echo "$row->id"?>">Add to cart</button>
+                        <?php
+                            $upit = "SELECT kolicina FROM proizvodvelicina where proizvod_id = :proizvodID";
+                            $stmt = $conn->prepare($upit);
+                            $stmt->bindParam(":proizvodID", $idProizvoda);
+                            $stmt->execute();
+
+                            $rez = $stmt->fetch(PDO::FETCH_ASSOC);
+                            if ($rez) {
+                                $brojMax = $rez['kolicina'];
+                            } else {
+                                $brojMax = 0; // ili neka default vrednost
+                            }
+                        ?>
+                        <input type="number" name="quantitysingle" id="quantitySingle" value="0" min="0" max = "<?=$brojMax?>" style="width: 50px; padding: 4px; margin-left: 5px;"><br><br>
+                        <p style="color:red;"><?php if($brojMax==0) echo "Trenutno nema na stanju!"?></p>
+                        <button type="button" id="korpaAdd" data-id="<?php echo "$row->id"?>">Dodaj u korpu</button>
                     </form>
 
 

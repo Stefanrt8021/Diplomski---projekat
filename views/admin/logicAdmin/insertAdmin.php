@@ -10,7 +10,7 @@ if(isset($_POST['insertBtnI'])) {
         $rezultat = $priprema->fetchAll();
         $kolone= [];
         foreach($rezultat as $r){
-            if($r->Field != "id"){
+            if($r->Field != "id" && $r->Field != "obrada"){
                 array_push($kolone, $r->Field);
             }
         }

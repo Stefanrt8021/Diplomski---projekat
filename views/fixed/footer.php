@@ -10,7 +10,7 @@
                 <?php
                 $nav = GetNavItems();
                 foreach ($nav as $item){
-                    if($item->naziv == "Clothing"){
+                    if($item->naziv == "Odeća"){
                         echo "<li class='dropdown'>";
                         echo "<a href='#' class='dropdown-toggle hyper' data-toggle='dropdown' ><span>".$item->naziv."<b class='caret'></b></span></a>";
                         echo "<ul class='dropdown-menu multi'>";

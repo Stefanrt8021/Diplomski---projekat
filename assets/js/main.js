@@ -3,12 +3,26 @@ var cat=params.get("category");
 function ubacivanje(naziv, vrednost){
     localStorage.setItem(naziv, JSON.stringify(vrednost));
 }
+
+// function getCartKey(userID){
+//     return userID ? "korpa_" + userID : "korpa_guest";
+// }
 function dohvatanje(naziv){
     return JSON.parse(localStorage.getItem(naziv));
 }
-if(dohvatanje("korpa") == null){
-    ubacivanje("korpa", []);
-}
+// if(dohvatanje("korpa") == null){
+//     ubacivanje("korpa", []);
+// }
+// function dohvatanje() {
+//     const userID = localStorage.getItem("trenutniUserId") || "guest";
+//     const data = localStorage.getItem(userID);
+//     return data ? JSON.parse(data) : [];
+
+// }
+// function ubacivanje(vrednost) {
+//     const userID = localStorage.getItem("trenutniUserId") || "guest";
+//     localStorage.setItem(userID, JSON.stringify(vrednost));
+// }
 function showModal(type) {
     var modal = document.getElementById("modal");
     var modalText = document.getElementById("modal-text");
@@ -19,6 +33,12 @@ function showModal(type) {
             break;
         case "error":
             modalText.textContent = "Proizvod već postoji u korpi!";
+            break;
+        case "adresaFali":
+            modalText.textContent = "Sva polja moraju biti popunjena!";
+            break;
+        case "nula":
+            modalText.textContent = "Ne možete poručiti 0 proizvoda!";
             break;
         default:
             modalText.textContent = "";
@@ -119,6 +139,7 @@ function ispisProizvodaKorpa(){
 
     var proizvodi=dohvatanje("products");
     let korpa=dohvatanje("korpa")
+    //let korpa=dohvatanje()
     console.log(korpa)
     console.log(proizvodi)
     var korpaDiv=document.querySelector(".korpaIspis");
@@ -156,7 +177,7 @@ function ispisProizvodaKorpa(){
                             <div class="entry value">
                                 <span class="quantity">${j.quantity}</span>
                             </div>
-                            <div class="entry value-plus" data-id="${i.proizvod_id}">&nbsp;</div>
+                            <div class="entry value-plus" data-id="${i.proizvod_id}" data-max="${i.kolicina}">&nbsp;</div>
                         </div>
                     </div>
                 </td>
@@ -232,13 +253,13 @@ function GetProductsFilter(){
                                             <input type="hidden" name="w3ls1_item" value="Casual shirt" />
                                             <input type="hidden" name="amount" value="50.00" />
                                             
-                                            <button type="submit" class="w3ls-cart pw3ls-cart korpa" data-proizvodid="${response[i].id}"><i class="fa fa-cart-plus" aria-hidden="true"></i> Add to cart</button>
+                                            <button type="submit" class="w3ls-cart pw3ls-cart korpa" data-proizvodid="${response[i].id}"><i class="fa fa-cart-plus" aria-hidden="true"></i> Dodaj u korpu</button>
                                         </form>
                                     </div>
                                     </div></a>
                                     
                                 <h4>${response[i].naziv}</h4>
-                                <h5>${response[i].cena}</h5>
+                                <h5>${response[i].cena} RSD</h5>
                               </div>
                             
                             
@@ -281,7 +302,7 @@ $(document).ready(function() {
     const params = new URLSearchParams(window.location.search);
     var stranica = params.get("page");
     console.log(stranica);
-    if(stranica=="checkout" || stranica == "single" || stranica == "manage" ){
+    if(stranica=="checkout" || stranica == "single" || stranica == "manage" || stranica == "login"){
         const footer = document.querySelector(".footer");
         footer.style.position = "absolute";
         footer.style.bottom = "0";
@@ -334,14 +355,58 @@ $(document).ready(function() {
             })
         }) }, 2000);
 
+        $("#btnAdr").on("click", function(){
+        let adresa = document.querySelector("#adresaUnos").value;
+        let grad = document.querySelector("#gradUnos").value;
+        let telefonBroj = document.querySelector("#telefonUnos").value;
+        let postanskiBroj = document.querySelector("#postalUnos").value;
+
+        $.ajax({
+            url : "models/checkoutCart.php",
+            method : "POST",
+            data : {
+                adresa : adresa,
+                grad : grad,
+                telefonBroj : telefonBroj,
+                postanskiBroj : postanskiBroj,
+                unosAdresa : true
+            },
+            success : function(data, status, xhr){
+                if(xhr.status==200){
+                    showModalPor("Uspešno uneta adresa!");
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+
+                }
+            },
+            error : function(xhr, status, error){
+                if(xhr.status==400){
+                    showModalPor(xhr.responseText);
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                }else if(xhr.status==401){
+                    showModalPor(xhr.responseText);
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                }
+            }
+        });
+
 
 });
+
+
+});
+
 $(document).on("click",".izmeni_status", function(){
     const id = $(this).data('id');
     //const status = $(this).closest("td").find(".status-select").val();
     const status = $(this).closest('tr').find('select[name="status"]').val();
 
-
+    console.log(id+" " + status);
     $.ajax({
         url : "models/updateManageStr.php",
         method : "POST",
@@ -352,6 +417,9 @@ $(document).on("click",".izmeni_status", function(){
         },
         success : function(response){
             showModalMan(response);
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
         }
     });
 })
@@ -396,6 +464,7 @@ $('#logoutbtn').on("click", function () {
             success: function (response) {
                 if(response.status === "success"){
                     // Ako je logovanje uspešno, preusmeri korisnika
+                    localStorage.setItem("trenutniUserId", data.userID);
                     window.location.href = "index.php?page=landing";
                 } else if(response.status === "error"){
                     // Ako je došlo do greške, prikaži odgovarajuću poruku
@@ -506,6 +575,7 @@ $('#logoutbtn').on("click", function () {
     }
 
     var x = params.get("page");
+
     if (x == "register") {
         document.getElementById('registerbtn').addEventListener('click', function (event) {
             const isUsernameValid = validateUsername();
@@ -519,17 +589,20 @@ $('#logoutbtn').on("click", function () {
                     url: "models/registerUser.php",
                     method: "POST",
                     data: {
-                        registerbtn: true,
                         username: registerUsername.value,
                         lastname: registerLastName.value,
                         email: registerEmail.value,
-                        password: registerPassword.value
-
+                        password: registerPassword.value,
+                        registerbtn: true
                     },
                     dataType: "text",
                     success: function (response) {
                         console.log(response);
-                        window.location.href = "index.php?page=login";
+                        showModalPor("Uspesna registracija, potrebno je verifikovati nalog!");
+                        localStorage.setItem("pokaziModal", "da");
+                        setTimeout(function(){
+                            window.location.reload();
+                        }, 1500);
                     },
                     error: function (xhr, status, error) {
                         console.log(xhr.responseText);
@@ -540,7 +613,14 @@ $('#logoutbtn').on("click", function () {
                 })
             }
         });
-    }
+        window.onload = function(){
+            if(localStorage.getItem("pokaziModal") === "da"){
+                document.getElementById('activationModal').style.display = 'block';
+                localStorage.removeItem("pokaziModal");
+
+            }
+        }
+    };
     if(x == "contactus") {
         document.getElementById('sendMessage').addEventListener('click', function () {
             let name = $('#nameMessage').val();
@@ -669,8 +749,13 @@ window.addEventListener("load", function() {
     if (urlParams.has('activated') && urlParams.get('activated') === 'true') {
         window.location.href = '/pages/login.php';
     }
-    if(JSON.parse(this.localStorage.getItem("korpa")).length == 0){
-        document.querySelector("#BrisanjeSvega").click();
+    // if(JSON.parse(this.localStorage.getItem("korpa")).length == 0){
+    //     document.querySelector("#BrisanjeSvega").click();
+    // }
+    const korpa = dohvatanje("korpa");
+    if(korpa.length === 0){
+        const btn = document.querySelector("#BrisanjeSvega").click();
+        if(btn) btn.click();
     }
     $.ajax({
         url:"models/ispisLocal.php",
@@ -695,9 +780,13 @@ $(document).on("click",".value-plus",function (){
     var quantity=this.parentElement.children[1].children[0].innerHTML;
     quantity=parseInt(quantity);
     quantity++;
+    max = this.getAttribute("data-max");
     this.parentElement.children[1].children[0].innerHTML=quantity;
     var korpa=dohvatanje("korpa");
     let pomocni_niz=[];
+    if(quantity>max){
+        quantity=max;
+    }
     korpa.forEach(e => {
 
                 if(e.id==this.getAttribute("data-id")){
@@ -780,71 +869,26 @@ function BrisanjeKorpa(div){
 BrisanjeKorpa("#BrisanjeSvega");
 
 $(document).on("click",".checkoutButton",function (){
-    // let korpa=dohvatanje("korpa");
-    // $.ajax({
-    //     url:"models/checkoutCart.php",
-    //     method:"POST",
-    //     data:{
-    //         korpa:korpa,
-    //         checkout:true
-
-    //     },
-    //     success:function (data,status,xhr){
-    //         if(xhr.status==201){
-    //             ubacivanje("korpa",[]);
-    //             ispisProizvodaKorpa();
-
-    //             }
-    //             location.reload();
-
-    //     },
-    //     error:function (xhr,status,error){
-    //         console.log(xhr);
-    //     }
-
-    // })
-
-    
-    $("#checkoutModal").css("display", "flex");
-})
-$(document).on("click", "#closeModal", function() {
-    $("#checkoutModal").css("display", "none");
-});
-$(document).on("click","#potvrdiPorudzbinu", function(){
-     let korpa=dohvatanje("korpa");
-     let ime = $("#imeP").val();
-     let prezime = $("#prezimeP").val();
-     let adresa = $("#adresaP").val();
-     let grad = $("#gradP").val();
-     let postBroj = $("#postaP").val();
-     let telefon = $("#telefonP").val();
-     let napomena = $("#napomenaP").val();
-
-
+    let korpa=dohvatanje("korpa");
     $.ajax({
         url:"models/checkoutCart.php",
         method:"POST",
         data:{
             korpa:korpa,
-            ime:ime,
-            prezime:prezime,
-            adresa:adresa,
-            grad:grad,
-            postBroj:postBroj,
-            telefon:telefon,
-            napomena:napomena,
-            checkout:true
+            checkoutBezAdrese:true
+
         },
-        success:function (data,status,xhr){
-            if(xhr.status==201){
+        success : function(data){
+            if(data.hasAddress){
                 ubacivanje("korpa",[]);
                 ispisProizvodaKorpa();
                 showModalPor("Uspešno ste poručili proizvod.");
                 setTimeout(function(){
                     window.location.reload();
                 },1501);
+            }else{
+                $("#checkoutModal").css("display", "flex");
             }
-            
 
         },
         error:function (xhr,status,error){
@@ -852,38 +896,98 @@ $(document).on("click","#potvrdiPorudzbinu", function(){
         }
 
     })
+
+    
+});
+
+$(document).on("click", "#closeModal", function() {
+    $("#checkoutModal").css("display", "none");
+});
+$(document).on("click","#potvrdiPorudzbinu", function(){
+     let korpa=dohvatanje("korpa");
+     let adresa = $("#adresaP").val();
+     let grad = $("#gradP").val();
+     let postBroj = $("#postaP").val();
+     let telefon = $("#telefonP").val();
+
+     if(korpa == "" || adresa == "" || grad == "" || postBroj == "" || telefon == ""){
+        showModal("adresaFali");
+                setTimeout(() => {
+                    hideModal("adresaFali");
+                }, 1000)
+     }else{
+        $.ajax({
+            url:"models/checkoutCart.php",
+            method:"POST",
+            data:{
+                korpa:korpa,
+                adresa:adresa,
+                grad:grad,
+                postBroj:postBroj,
+                telefon:telefon,
+                checkout:true
+            },
+            success:function (data,status,xhr){
+                if(xhr.status==201){
+                    ubacivanje("korpa",[]);
+                    ispisProizvodaKorpa();
+                    showModalPor("Uspešno ste poručili proizvod.");
+                    setTimeout(function(){
+                        window.location.reload();
+                    },1501);
+                }
+                
+
+            },
+            error:function (xhr,status,error){
+                console.log(xhr);
+        }
+
+    })
+     }
+
+    
 })
 
 if(x=="single"){
     document.querySelector("#korpaAdd").addEventListener("click",function (){
         let id=this.getAttribute("data-id");
         let kolicina = document.querySelector("#quantitySingle").value;
-        if(dohvatanje("korpa") != null){
-            let korpa = dohvatanje("korpa");
-            let br = 0;
-            for(let i of korpa){
-                if(i.id == this.getAttribute("data-proizvodid")){
-                    br++;
+        maxKolicina = parseInt(document.querySelector("#quantitySingle").getAttribute("max"));
+        if(kolicina<=0){
+            showModal("nula");
+                    setTimeout(() => {
+                        hideModal("nula");
+                    }, 1000)
+        }else{
+            if(dohvatanje("korpa") != null){
+                let korpa = dohvatanje("korpa");
+                let br = 0;
+                for(let i of korpa){
+                    if(i.id == this.getAttribute("data-id")){
+                        br++;
+                    }
                 }
-            }
-            if(br > 0){
-                showModal("error");
-                setTimeout(() => {
-                    hideModal("error");
-                }, 1000)
-            }
-            else{
-                korpa.push({"id": this.getAttribute("data-id"), "quantity":kolicina});
-                ubacivanje("korpa", korpa);
-                showModal("success");
-                setTimeout(() => {
-                    hideModal("success");
-                }, 1000)
+                if(br > 0){
+                    showModal("error");
+                    setTimeout(() => {
+                        hideModal("error");
+                    }, 1000)
+                }
+                else{
+                    korpa.push({"id": this.getAttribute("data-id"), "quantity":kolicina});
+                    ubacivanje("korpa",korpa);
+                    showModal("success");
+                    setTimeout(() => {
+                        hideModal("success");
+                    }, 1000)
 
 
-            }
-            console.log(JSON.stringify(korpa, null, 2))
+                }
+                console.log(JSON.stringify(korpa, null, 2))
 
+            }
         }
+        
     })
 }

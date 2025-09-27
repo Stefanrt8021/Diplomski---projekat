@@ -24,9 +24,6 @@
                     </thead>
                     <tbody class="korpaIspis">
 
-
-
-
                     </tbody>
                     <tr class="rem1 tableFooter">
                         <td class="invert"></td>
@@ -99,25 +96,25 @@
         ?>
     </div>
 </div>
+<?php
+ 
+?>
 <div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
 background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
   <div style="background:#fff; padding:20px; border-radius:5px; width:300px;">
     <h3>Unesite podatke za dostavu</h3>
     <form id="checkoutForm">
-    <input type="text" name="imeP" id="imeP" placeholder="Ime" required><br><br>
-    <input type="text" name="prezimeP" id="prezimeP" placeholder="Prezime" required><br><br>
       <input type="text" name="adresaP" id="adresaP" placeholder="Adresa" required><br><br>
       <input type="text" name="gradP" id="gradP" placeholder="Grad" required><br><br>
       <input type="text" name="postaP" id="postaP" placeholder="Poštanski broj" required><br><br>
       <input type="text" name="telefonP" id="telefonP" placeholder="Telefon" required><br><br>
-      <textarea name="napomenaP" id="napomenaP" placeholder="Napomena (opciono)"></textarea><br><br>
       <button type="button" id="potvrdiPorudzbinu">Potvrdi porudžbinu</button>
       <button type="button" id="closeModal">Otkaži</button>
     </form>
-  </div>
-  <div id="modal" class="modal" style="display:none;">
-            <div class="modal-content">
-                <p id="modal-text"></p>
-            </div>
-        </div>
+    </div>
+</div>
+<div id="modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <p id="modal-text"></p>
+    </div>
 </div>

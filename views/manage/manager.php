@@ -8,13 +8,11 @@
     require_once "config/connection.php";
 
 
-    $porudzbine = $conn->query("SELECT * FROM porudzbine ORDER BY datum_porudzbine DESC")->fetchAll();
-
+    $porudzbine = $conn->query("SELECT p.id as por_id, p.korpa_id, p.korisnik_id, p.status, p.datum_porudzbine, p.adresa_id, a.* FROM porudzbine p inner join adresa a on p.adresa_id = a.id ORDER BY datum_porudzbine DESC")->fetchAll();
   ?>
   <table class="table table-striped table-hover">
     <thead class="table-dark">
       <tr>
-        <th>ID</th>
         <th>Kupac</th>
         <th>Datum</th>
         <th>Grad</th>
@@ -30,9 +28,8 @@
         ?>
       <tr>
        
-        <td><?=$p->id?></td>
         <td><?=$p->ime_prezime?></td>
-        <td><?=$p->datum_porudzbine?></td>
+        <td><?=date("d.m.Y.", strtotime($p->datum_porudzbine))?></td>
         <td><?=$p->grad?></td>
         <td><?=$p->adresa?></td>
         <td><?=$p->telefon?></td>
@@ -49,7 +46,7 @@
                     <option value="<?=$s?>"><?=$s?></option>
                     <?php endforeach;?>
                 </select>
-          <button type="button" class="btn btn-sm btn-primary ms-2 izmeni_status" data-id="<?=$p->id?>" id="btnManager">Sačuvaj</button>
+          <button type="button" class="btn btn-sm btn-primary ms-2 izmeni_status" data-id="<?=$p->por_id?>">Sačuvaj</button>
           </form>
         </td>
         

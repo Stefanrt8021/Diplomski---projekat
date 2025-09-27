@@ -1,44 +1,46 @@
 <?php
 
 global $conn;
-    ?>
-    <!DOCTYPE html>
-    <html lang="en">
+?>
+<!DOCTYPE html>
+<html lang="en">
 
-    <head>
-        <meta charset="utf-8">
-        <title>Tables</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="" name="keywords">
-        <meta content="" name="description">
+<head>
+    <meta charset="utf-8">
+    <title>Tables</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
 
-        <!-- Favicon -->
-        <link href="img/setting.ico" rel="icon">
+    <!-- Favicon -->
+    <link href="img/setting.ico" rel="icon">
 
-        <!-- Google Web Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
 
-        <!-- Icon Font Stylesheet -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-        <!-- Libraries Stylesheet -->
-        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-        <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
 
-        <!-- Customized Bootstrap Stylesheet -->
-        <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
 
-        <!-- Template Stylesheet -->
-        <link href="css/style.css" rel="stylesheet">
-    </head>
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
 
-    <body>
+<body>
     <div class="container-fluid position-relative d-flex p-0">
         <!-- Spinner Start -->
-        <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div id="spinner"
+            class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
             <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
                 <span class="sr-only">Loading...</span>
             </div>
@@ -54,7 +56,9 @@ global $conn;
                 </a>
                 <div class="d-flex align-items-center ms-4 mb-4">
                     <div class="position-relative">
-                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                        <div
+                            class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1">
+                        </div>
                     </div>
                     <div class="ms-3">
                         <span>Admin</span>
@@ -63,14 +67,14 @@ global $conn;
                 <div class="navbar-nav w-100">
                     <?php
 
-                    $sql="SHOW TABLES FROM shop";
-                    $rezultat=$conn->query($sql)->fetchAll();
+                    $sql = "SHOW TABLES FROM shop";
+                    $rezultat = $conn->query($sql)->fetchAll();
                     $table_names = array();
                     foreach ($rezultat as $table) {
                         $table_names[] = $table->Tables_in_shop;
                     }
                     foreach ($table_names as $table_name) {
-                        echo "<a href='indexAdmin.php?page=table&tabela=$table_name' class='nav-item nav-link'><i class='fa fa-table me-2'></i>$table_name</a>";
+                        echo "<a href='indexAdmin.php?page=table&tabela=$table_name' class='nav-item nav-link'><i class='fa fa-table me-2'></i>" . ucfirst($table_name) . "</a>";
                     }
 
                     ?>
@@ -93,7 +97,7 @@ global $conn;
                 <a href="#" class="sidebar-toggler flex-shrink-0">
                     <i class="fa fa-bars"></i>
                 </a>
-            </nav>        <!-- Navbar End -->
+            </nav> <!-- Navbar End -->
 
 
             <!-- Table Start -->
@@ -103,7 +107,17 @@ global $conn;
                         <div class="bg-secondary rounded h-100 p-4">
                             <div class="d-flex justify-content-between align-items-center mb-4">
 
-                                <h6 class="mb-4"><?=$_GET['tabela']; ?> </h6>
+                                <h6 class="mb-4"><?= ucfirst($_GET['tabela']); ?> </h6>
+                                <?php if ($_GET['tabela'] == "cena"): ?>
+                                    <label for="statusFilter">Filtriraj po statusu:</label>
+                                    <select id="statusFilter" class="form-control">
+                                        <option value="sve">Sve</option>
+                                        <option value="aktivne">Aktivne</option>
+                                        <option value="uskoro">Uskoro ističu</option>
+                                        <option value="istekle">Istekle (neobrađene)</option>
+                                        <option value="arhiva">Arhiva (obrađene)</option>
+                                    </select>
+                                <?php endif; ?>
                                 <button id="insertAdminPanel" class="insertBtn" data-name="<?= $_GET['tabela'] ?>">
                                     Insert
                                 </button>
@@ -111,60 +125,100 @@ global $conn;
                             <div class="table-responsive">
                                 <table class="table">
                                     <thead>
-                                    <tr>
-                                        <?php
-                                        if (isset($_GET['tabela'])) {
-                                            $table = $_GET['tabela'];
-                                            $sql = "SHOW COLUMNS FROM $table";
-                                            $result = $conn->query($sql);
-                                            $fields = $result->fetchAll();
+                                        <tr>
+                                            <?php
+                                            if (isset($_GET['tabela'])) {
+                                                $table = $_GET['tabela'];
+                                                $sql = "SHOW COLUMNS FROM $table";
+                                                $result = $conn->query($sql);
+                                                $fields = $result->fetchAll();
 
-                                            $columns = array();
-                                            foreach ($fields as $i) {
-                                                $columns[] = $i->Field;
+                                                $columns = array();
+                                                foreach ($fields as $i) {
+                                                    $columns[] = $i->Field;
+                                                }
+                                                foreach ($columns as $column) {
+                                                    echo "<th scope='col'>" . ucfirst($column) . "</th>";
+                                                }
+                                                if ($table == "cena") {
+                                                    echo "<th scope='col'>" . ucfirst('status_cene') . "</th>";
+                                                }
                                             }
-                                            foreach ($columns as $column) {
-                                                echo "<th scope='col'>$column</th>";
-                                            }
-                                        }
-                                        ?>
+                                            ?>
 
 
-                                    </tr>
+                                        </tr>
                                     </thead>
                                     <tbody>
-                                    <?php
+                                        <?php
 
-                                    $table = $_GET['tabela'];
-                                    $sql = "SELECT * FROM $table";
-                                    $result = $conn->query($sql)->fetchAll();
-                                    $data = array();
-                                    foreach ($result as $row) {
-                                        $row_data = array();
-                                        foreach (get_object_vars($row) as $column => $value) {
-                                            $row_data[$column] = $value;
+                                        $table = $_GET['tabela'];
+                                        
+                                        // if ($table == "cena") {
+                                        //     $sql_reset = "UPDATE cena SET obrada = 0 WHERE NOW() > date_to AND obrada = 1";
+                                        //     $conn->exec($sql_reset);
+                                        // }
+                                        if ($table == "cena") {
+                                            $sql = "SELECT c.id, c.cena, c.date_from, c.date_to, c.obrada,
+                                        CONCAT(p.id, ' - ', p.naziv) AS proizvod_id,
+                                        c.popust_id
+                                        FROM cena c
+                                        JOIN proizvod p ON c.proizvod_id = p.id
+                                        ORDER BY c.id ASC";
+                                        } else {
+                                            $sql = "SELECT * FROM $table";
                                         }
-                                        $data[] = $row_data;
-                                    }
-                                    ?>
-                                    <?php foreach ($result as $row): ?>
-                                        <tr>
-                                            <?php foreach ($columns as $column): ?>
-                                                <td><?= $row->$column ?></td>
-                                            <?php endforeach; ?>
-                                            <td>
-                                                <button id="deleteAdminPanel" class="deleteBtn" data-id="<?= $row->id ?>" data-name="<?=$table?>">
+                                        $result = $conn->query($sql)->fetchAll();
+                                        $data = array();
+                                        foreach ($result as $row) {
+                                            $row_data = array();
+                                            foreach (get_object_vars($row) as $column => $value) {
+                                                $row_data[$column] = $value;
+                                            }
+                                            $data[] = $row_data;
+                                        }
+                                        ?>
+                                        <?php foreach ($result as $row): ?>
+                                            <tr>
+                                                <?php foreach ($columns as $column): ?>
+                                                    <td><?= $row->$column ?></td>
+                                                <?php endforeach; ?>
+                                                <?php
+                                                if ($table == "cena"):
+                                                    ?>
+                                                    <?php
+                                                    $now = new DateTime();
+                                                    $from = new DateTime($row->date_from);
+                                                    $to = new DateTime($row->date_to);
+
+                                                    if ($now > $to) {
+                                                        $status = "Istekla";
+                                                    } else if ($now >= $from && $now <= $to) {
+                                                        $diff = $now->diff($to)->days;
+                                                        if ($diff <= 3) {
+                                                            $status = "Ističe uskoro";
+                                                        } else {
+                                                            $status = "Aktivna";
+                                                        }
+                                                    } else {
+                                                        $status = "Još nije počela";
+                                                    }
+                                                    ?>
+                                                    <td><?= $status ?></td>
+                                                <?php endif; ?>
+                                                <!-- <td>
+                                                <button id="deleteAdminPanel" class="deleteBtn" data-id="<?= $row->id ?>" data-name="<?= $table ?>">
                                                     Delete
                                                 </button>
                                             </td>
                                             <td>
-                                                <button id="updateAdminPanel"  class="updateBtn" data-id="<?= $row->id ?>" data-name="<?=$table?>">
+                                                <button id="updateAdminPanel"  class="updateBtn" data-id="<?= $row->id ?>" data-name="<?= $table ?>">
                                                     Update
                                                 </button>
                                             </td>
-
-                                        </tr>
-                                    <?php endforeach; ?>
+-->
+                                            </tr>
+                                        <?php endforeach; ?>
                                     </tbody>
                                 </table>
                                 <div id="updateModal" class="modal">
@@ -243,7 +297,7 @@ global $conn;
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
-    </body>
+</body>
 
 </html>
 <?php

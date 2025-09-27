@@ -78,15 +78,7 @@ if(isset($_SESSION['user']) && $_SESSION['user']->role_id == 1) {
                     foreach ($niz as $table_name){
                         echo "<a href='indexAdmin.php?page=table&tabela=$table_name' class='nav-item nav-link'><i class='fa fa-table me-2'></i>$table_name</a>";
                     }
-
-
-
                     ?>
-
-
-
-
-
                 </div>
             </nav>
         </div>
@@ -114,7 +106,7 @@ if(isset($_SESSION['user']) && $_SESSION['user']->role_id == 1) {
                         <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
                             <i class="fa fa-chart-line fa-3x text-primary"></i>
                             <div class="ms-3">
-                                <p class="mb-2">Total Orders</p>
+                                <p class="mb-2">Ukupno porudžbina</p>
                                 <h6 class="mb-0" id="totalOrders">
                                     <?php 
                                         echo $ukupnoPorudzbina;
@@ -128,7 +120,7 @@ if(isset($_SESSION['user']) && $_SESSION['user']->role_id == 1) {
                         <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
                             <i class="fa fa-chart-bar fa-3x text-primary"></i>
                             <div class="ms-3">
-                                <p class="mb-2">Total Sale</p>
+                                <p class="mb-2">Ukupno zarade</p>
                                 <h6 class="mb-0">
                                     <?php 
                                         echo $ukupnaZarada;
@@ -143,7 +135,7 @@ if(isset($_SESSION['user']) && $_SESSION['user']->role_id == 1) {
                         <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
                             <i class="fa fa-chart-area fa-3x text-primary"></i>
                             <div class="ms-3">
-                                <p class="mb-2">Today Orders</p>
+                                <p class="mb-2">Porudžbine danas</p>
                                 <h6 class="mb-0">
                                 
                                     <?php 
@@ -158,7 +150,7 @@ if(isset($_SESSION['user']) && $_SESSION['user']->role_id == 1) {
                         <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
                             <i class="fa fa-chart-pie fa-3x text-primary"></i>
                             <div class="ms-3">
-                                <p class="mb-2">Today profit</p>
+                                <p class="mb-2">Zarada danas</p>
                                 <h6 class="mb-0">
                                     <?php 
                                         echo $ukupnaZaradaDanas;
